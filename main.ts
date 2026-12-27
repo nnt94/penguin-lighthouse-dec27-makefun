@@ -85,9 +85,11 @@ for (let i = 0; i < 46; i++) {
   curve([[x, y], [x + len / 2, y - 7], [x + len, y]], 5, SEA2, 0.8);
 }
 
-// ---- light beam (behind boats' sails tops, over sea) ----
-poly([[468, 272], [1024, 470], [1024, 800], [468, 352]], GOLD, 0.20);
-poly([[468, 288], [1024, 540], [1024, 740], [468, 338]], [255, 220, 130], 0.16);
+// ---- light beam: warm wedge aimed down onto the sleepy boats ----
+poly([[468, 278], [1024, 540], [1024, 1024], [468, 352]], [255, 176, 56], 0.52);
+poly([[468, 292], [1024, 640], [1024, 960], [468, 340]], [255, 214, 110], 0.50);
+poly([[468, 306], [1024, 720], [1024, 900], [468, 330]], [255, 236, 170], 0.45);
+ellipse(820, 930, 230, 46, [255, 214, 120], 0.22); // pool of light on water
 
 // ---- rocky islet ----
 poly([[40, 1024], [70, 860], [180, 800], [360, 790], [520, 830], [580, 920], [600, 1024]], ROCK);
@@ -117,19 +119,24 @@ rect(382, 258, 502, 272, INK); rect(382, 392, 502, 406, INK);
 ellipse(442, 332, 52, 52, [255, 240, 180]);
 ellipse(442, 332, 34, 34, [255, 252, 230]);
 ring(442, 332, 52, 7, ORANGE);
-curve([[424, 306], [442, 332], [460, 306]], 6, ORANGE); // filament V
+ellipse(442, 332, 15, 15, [255, 255, 240]); // bright core, not clock hands
+for (let k = 0; k < 8; k++) { // short rays inside the glass
+  const a = k * Math.PI / 4 + 0.2;
+  line(442 + Math.cos(a) * 38, 332 + Math.sin(a) * 38, 442 + Math.cos(a) * 48, 332 + Math.sin(a) * 48, 6, ORANGE);
+}
 // roof cone + ball
 poly([[366, 262], [442, 168], [518, 262]], RED);
 curve([[366, 262], [442, 168], [518, 262]], 7, INK);
 ellipse(442, 158, 13, 13, GOLD); ring(442, 158, 13, 5, INK);
-// crank wheel on the gallery side, penguin-powered
-ring(528, 428, 46, 13, [120, 74, 44]);
+// crank wheel beside the tower, low so the flipper reaches down to it
+ring(552, 548, 58, 15, [140, 86, 48]);
 for (let k = 0; k < 4; k++) {
   const a = k * Math.PI / 4 + 0.4;
-  line(528 - Math.cos(a) * 44, 428 - Math.sin(a) * 44, 528 + Math.cos(a) * 44, 428 + Math.sin(a) * 44, 9, [120, 74, 44]);
+  line(552 - Math.cos(a) * 55, 548 - Math.sin(a) * 55, 552 + Math.cos(a) * 55, 548 + Math.sin(a) * 55, 10, [140, 86, 48]);
 }
-ellipse(528, 428, 13, 13, INK);
-ellipse(570, 398, 14, 14, RED); ring(570, 398, 14, 5, INK); // crank handle knob
+ellipse(552, 548, 15, 15, INK);
+line(552, 548, 552, 492, 12, [140, 86, 48]); // crank arm up to the knob
+ellipse(552, 488, 16, 16, RED); ring(552, 488, 16, 5, INK); // knob at top of wheel
 
 // ---- sleepy boats in the beam ----
 function boat(cx: number, cy: number, s: number, hull: C, sail: C) {
@@ -166,24 +173,26 @@ curve([[PX + 38, 800], [PX + 70, 792], [PX + 104, 800]], 5, INK);
 // body
 ellipse(PX, PY, 152, 232, INK);
 ellipse(PX, PY + 62, 104, 168, WHITE); // belly
-// left flipper down, holding a steaming mug
-curve([[PX - 132, PY - 40], [PX - 178, PY + 80], [PX - 158, PY + 168]], 52, INK);
-rect(PX - 196, PY + 150, PX - 128, PY + 216, RED);
-ring(PX - 118, PY + 183, 20, 10, RED);
-ellipse(PX - 162, PY + 152, 34, 10, [120, 72, 44]); // cocoa
-curve([[PX - 178, PY + 128], [PX - 190, PY + 104], [PX - 176, PY + 82]], 7, CREAM, 0.85);
-curve([[PX - 146, PY + 128], [PX - 134, PY + 104], [PX - 148, PY + 82]], 7, CREAM, 0.85);
-// right flipper stretched up to the crank handle
-curve([[PX + 120, PY - 90], [PX + 230, PY - 150], [PX + 322, PY - 142]], 50, INK);
-ellipse(570, 398, 17, 17, INK); // flipper tip gripping knob (redraw over)
-ellipse(570, 398, 9, 9, RED);
+// left flipper down, holding a steaming mug clear of the body
+curve([[PX - 128, PY - 30], [PX - 186, PY + 70], [PX - 176, PY + 150]], 46, INK);
+rect(PX - 214, PY + 138, PX - 142, PY + 208, RED);
+ring(PX - 132, PY + 173, 19, 10, RED);
+ellipse(PX - 178, PY + 140, 36, 10, [120, 72, 44]); // cocoa
+curve([[PX - 194, PY + 116], [PX - 206, PY + 92], [PX - 192, PY + 70]], 7, CREAM, 0.9);
+curve([[PX - 162, PY + 116], [PX - 150, PY + 92], [PX - 164, PY + 70]], 7, CREAM, 0.9);
+// right flipper stretched to the crank knob, tapered so it reads as a flipper
+curve([[PX + 116, PY - 56], [PX + 226, PY - 62], [PX + 314, PY - 52]], 38, INK);
+ellipse(552, 488, 19, 16, INK); // flipper tip gripping knob atop the wheel
+ellipse(556, 486, 9, 9, RED);
 // face: white mask, droopy eyelids, tiny yawn
 ellipse(PX, PY - 168, 104, 96, WHITE);
-ellipse(PX - 44, PY - 178, 30, 36, INK); ellipse(PX + 44, PY - 178, 30, 36, INK); // eye patches
-ellipse(PX - 44, PY - 166, 15, 13, WHITE); ellipse(PX + 44, PY - 166, 15, 13, WHITE); // half-open eyes low in patch
-ellipse(PX - 44, PY - 162, 7, 7, INK); ellipse(PX + 44, PY - 162, 7, 7, INK);
-curve([[PX - 74, PY - 196], [PX - 44, PY - 184], [PX - 14, PY - 196]], 9, INK); // heavy lid L
-curve([[PX + 14, PY - 196], [PX + 44, PY - 184], [PX + 74, PY - 196]], 9, INK); // heavy lid R
+// eyes nearly shut: soft downward lid arcs, a sliver of pupil under each
+const lid = (cx: number) => {
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push([cx - 30 + 60 * t, PY - 188 + Math.sin(t * Math.PI) * 15]); }
+  curve(pts, 8, INK);
+};
+lid(PX - 44); lid(PX + 44); // fully closed, dreaming on duty
 ellipse(PX - 82, PY - 118, 20, 12, [255, 150, 140], 0.75);
 ellipse(PX + 82, PY - 118, 20, 12, [255, 150, 140], 0.75);
 // beak, slightly open mid-yawn
@@ -197,17 +206,18 @@ ellipse(PX - 160, PY - 214, 27, 27, CREAM); ring(PX - 160, PY - 214, 27, 5, [220
 // scarf, teal with cream stripes, tail blowing
 rect(PX - 116, PY - 92, PX + 116, PY - 44, TEAL);
 for (let i = 0; i < 4; i++) rect(PX - 116 + i * 62, PY - 92, PX - 92 + i * 62, PY - 44, CREAM);
-poly([[PX - 104, PY - 52], [PX - 196, PY + 6], [PX - 178, PY + 52], [PX - 96, PY - 6]], TEAL);
-for (let i = 0; i < 3; i++) line(PX - 182 + i * 8, PY + 44, PX - 176 + i * 8, PY + 72, 6, TEAL);
+poly([[PX - 116, PY - 60], [PX - 188, PY - 16], [PX - 172, PY + 34], [PX - 104, PY - 14]], TEAL);
+line(PX - 180, PY + 2, PX - 112, PY - 38, 12, CREAM);
+for (let i = 0; i < 3; i++) line(PX - 178 + i * 10, PY + 30, PX - 172 + i * 10, PY + 58, 6, TEAL);
 
-// ---- night-shift kit on the rock: thermos + alarm clock ----
-rect(96, 716, 146, 800, TEAL); rect(104, 696, 138, 720, [200, 205, 215]);
-rect(96, 748, 146, 762, CREAM);
-ellipse(560, 756, 44, 44, CREAM); ring(560, 756, 44, 10, RED);
-ellipse(524, 706, 18, 14, GOLD); ellipse(596, 706, 18, 14, GOLD); // bells
-line(560, 756, 560, 724, 7, INK); line(560, 756, 584, 768, 7, INK); // ~3am-ish
-ellipse(560, 756, 7, 7, INK);
-line(532, 792, 520, 816, 8, INK); line(588, 792, 600, 816, 8, INK);
+// ---- night-shift kit on the rock: thermos + alarm clock, kept apart ----
+rect(524, 716, 572, 802, TEAL); rect(532, 694, 564, 720, [200, 205, 215]);
+rect(524, 748, 572, 762, CREAM);
+ellipse(132, 876, 42, 42, CREAM); ring(132, 876, 42, 10, RED);
+ellipse(98, 828, 17, 13, GOLD); ellipse(166, 828, 17, 13, GOLD); // bells
+line(132, 876, 132, 846, 7, INK); line(132, 876, 155, 888, 7, INK); // ~3am-ish
+ellipse(132, 876, 7, 7, INK);
+line(106, 910, 95, 934, 8, INK); line(158, 910, 169, 934, 8, INK);
 // penguin's own little Zzz escaping despite duty
 zzz(96, 300, 0.85);
 
